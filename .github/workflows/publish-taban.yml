@@ -1,0 +1,28 @@
+name: publish-taban
+on:
+  push:
+    paths: ['.github/workflows/publish-taban.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+env:
+  SRC_URL: https://super-reveal-trusted-survivors.trycloudflare.com/r9x4k2m7q1/index.html
+  SHA256: 8586d75bf9570cdef45fb42d543ade7e28718f7e405f1329753827350cfd99cf
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL --retry 4 --retry-delay 5 -o index.html "$SRC_URL"
+          echo "$SHA256  index.html" | sha256sum -c -
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Publish Taban site latest (blog, Roshana link)"
+          git push
+      - run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
