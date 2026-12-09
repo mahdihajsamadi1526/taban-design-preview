@@ -1,5 +1,6 @@
 name: publish-taban
 on:
+  # v2
   push:
     paths: ['.github/workflows/publish-taban.yml']
   workflow_dispatch:
@@ -7,7 +8,7 @@ permissions:
   contents: write
   pages: write
 env:
-  SRC_URL: https://super-reveal-trusted-survivors.trycloudflare.com/r9x4k2m7q1/index.html
+  SRC_URL: https://super-reveal-trusted-survivors.trycloudflare.com/r9x4k2m7q1/site.bin
   SHA256: 8586d75bf9570cdef45fb42d543ade7e28718f7e405f1329753827350cfd99cf
 jobs:
   publish:
